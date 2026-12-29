@@ -25,11 +25,11 @@ export const site = {
 
   vendedor: {
     // Nome completo de quem vende. Obrigatório.
-    nome: 'PREENCHER',
+    nome: 'Rodrigo Gomes de Oliveira',
     // Ex.: 'CPF 000.000.000-00'. Use null para não exibir.
-    documento: 'PREENCHER',
+    documento: 'CPF 129.683.557-08',
     // Endereço ou cidade/UF para contato. Use null para não exibir.
-    endereco: 'PREENCHER',
+    endereco: 'Rua Amado Cerqueira Bastos, 35, Centro, Itaperuna/RJ, CEP 28300-000',
   },
 
   // Data exibida nas páginas legais.
