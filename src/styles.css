@@ -73,6 +73,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .solucao p{margin-top:14px}
 .foto{margin-top:22px}
 .foto img{width:100%;border-radius:var(--raio);aspect-ratio:4/3;object-fit:cover}
+.foto figcaption{margin-top:6px;font-size:.8125rem;opacity:.75}
 .ficha{background:var(--papel);border-radius:var(--raio);padding:8px 20px;box-shadow:0 14px 30px -18px rgba(12,53,38,.5)}
 .ficha div{display:grid;gap:2px;padding:13px 0;border-bottom:1.5px dashed #cfc3a5}
 .ficha div:last-child{border:0}

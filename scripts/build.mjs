@@ -60,7 +60,7 @@ const gravar = (nome, html) => writeFileSync(path.join(saida, nome), html);
 gravar('index.html', documento({
   ...comum, caminho: '/', tipo: 'home',
   titulo: `${site.produto}: ${site.subtitulo}`,
-  descricao: '72 cardápios de marmita com prato, acompanhamento, salada, porção, substituição e montagem. E-book digital com 9 bônus e garantia de 7 dias.',
+  descricao: '72 cardápios de marmita com prato, acompanhamento, salada, porção-alvo e campo de custo. E-book digital com 9 bônus e garantia de 7 dias.',
   preload: `<link rel="preload" as="image" href="/img/${material.capa.arquivo}" fetchpriority="high">`,
   corpo: home({ site, material, bonus }),
   jsonld: {

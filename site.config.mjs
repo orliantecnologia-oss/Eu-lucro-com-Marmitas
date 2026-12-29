@@ -41,27 +41,33 @@ export const site = {
  * largura/altura em pixels do arquivo. "grande" é a versão do zoom.
  */
 export const material = {
-  capa: { arquivo: 'PREENCHER', largura: 800, altura: 1130, alt: 'Capa do e-book Marmita Lucrativa: 72 Cardápios Prontos para Vender' },
+  capa: { arquivo: 'capa.webp', largura: 800, altura: 1130, alt: 'Capa do e-book Marmita Lucrativa: 72 Cardápios Prontos para Vender' },
 
-  // Fotos reais de marmitas. Pelo menos uma.
+  // Fotos de marmitas. A primeira aparece na página.
+  // ilustrativa: true mostra a legenda "Imagem ilustrativa" (obrigatório para foto gerada por IA).
   fotos: [
-    { arquivo: 'PREENCHER', largura: 1200, altura: 900, alt: 'PREENCHER' },
+    { arquivo: 'foto-marmita.webp', largura: 1200, altura: 900, ilustrativa: true, alt: 'Marmita com frango grelhado fatiado, arroz, feijão, legumes salteados e salada de folhas com tomate' },
   ],
 
   // Imagem 1200x630 com a capa, para compartilhamento.
-  og: 'PREENCHER',
+  og: 'og.jpg',
 
-  // Páginas reais, na ordem do livro virtual. A primeira é a capa.
+  // Páginas reais do PDF, na ordem do livro virtual. A primeira é a capa.
   livro: {
     largura: 800,
     altura: 1130,
     paginas: [
-      { arquivo: 'PREENCHER', grande: 'PREENCHER', titulo: 'Capa', alt: 'Capa do e-book' },
-      { arquivo: 'PREENCHER', grande: 'PREENCHER', titulo: 'Índice', alt: 'PREENCHER' },
-      ...Array.from({ length: 7 }, (_, i) => ({
-        arquivo: 'PREENCHER', grande: 'PREENCHER', titulo: `Ficha de exemplo ${i + 1}`, alt: 'PREENCHER',
+      { arquivo: 'capa.webp', grande: 'livro-00-grande.webp', titulo: 'Capa', alt: 'Capa do e-book' },
+      { arquivo: 'livro-01.webp', grande: 'livro-01-grande.webp', titulo: 'Índice', alt: 'Índice por proteína: seis categorias com 12 cardápios cada' },
+      ...[
+        ['1 e 2', 'frango'], ['13 e 14', 'carne bovina'], ['25 e 26', 'suíno e linguiça'],
+        ['37 e 38', 'peixe e frutos do mar'], ['49 e 50', 'ovos, massas e sem carne'], ['61 e 62', 'clássicos brasileiros'],
+      ].map(([n, cat], i) => ({
+        arquivo: `livro-0${i + 2}.webp`, grande: `livro-0${i + 2}-grande.webp`,
+        titulo: `Fichas ${n}`, alt: `Página com as fichas ${n}, de ${cat}`,
       })),
-      { arquivo: 'PREENCHER', grande: 'PREENCHER', titulo: 'Bônus', alt: 'PREENCHER' },
+      { arquivo: 'livro-08.webp', grande: 'livro-08-grande.webp', titulo: 'Semana modelo', alt: 'Semana modelo com um cardápio para cada dia' },
+      { arquivo: 'livro-09.webp', grande: 'livro-09-grande.webp', titulo: 'Bônus', alt: 'Capas dos 9 bônus incluídos' },
     ],
   },
 };

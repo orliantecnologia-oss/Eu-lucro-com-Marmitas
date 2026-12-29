@@ -4,9 +4,9 @@ const campos = [
   ['Prato', 'O que vai no centro da marmita.'],
   ['Acompanhamento', 'O que completa sem brigar com o prato.'],
   ['Salada', 'A parte fresca, já combinada.'],
-  ['Porção', 'Quanto colocar de cada item.'],
-  ['Substituição', 'O que usar quando faltar ingrediente.'],
-  ['Montagem', 'Como arrumar tudo na embalagem.'],
+  ['Porção', 'Peso-alvo de cada parte: proteína, acompanhamento e salada.'],
+  ['Variação', 'Versão econômica, sem glúten, menos sódio ou para congelar.'],
+  ['Montagem', 'Uma dica de montagem e conservação por ficha.'],
   ['Custo', 'Espaço para você anotar quanto gastou.'],
 ];
 
@@ -41,7 +41,7 @@ export function home({ site, material, bonus }) {
   <div class="miolo hero__grade">
     <div class="hero__texto">
       <h1>Pare de travar no cardápio da marmita</h1>
-      <p class="hero__sub">Tenha 72 combinações prontas para vender, com prato, acompanhamento, salada, porção e montagem já definidos.</p>
+      <p class="hero__sub">Tenha 72 combinações prontas para vender, com prato, acompanhamento e salada já combinados, porção-alvo e campo para anotar o custo.</p>
     </div>
     <div class="hero__produto">
       ${livroCapa('fetchpriority="high"')}
@@ -75,7 +75,7 @@ export function home({ site, material, bonus }) {
     <div data-surge>
       <h2>Cada ficha já traz a marmita resolvida</h2>
       <p>O ${esc(site.produto)} reúne 72 combinações completas, organizadas por proteína. Você escolhe a ficha, separa os ingredientes e monta.</p>
-      ${foto ? `<figure class="foto">${img(foto)}</figure>` : ''}
+      ${foto ? `<figure class="foto">${img(foto)}${foto.ilustrativa ? '<figcaption>Imagem ilustrativa</figcaption>' : ''}</figure>` : ''}
     </div>
     <dl class="ficha" data-surge>
       ${campos.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('\n      ')}
@@ -101,9 +101,9 @@ export function home({ site, material, bonus }) {
   <div class="miolo">
     <h2 data-surge>O que você recebe</h2>
     <ul class="bandeja">
-      <li class="bandeja__grande" data-surge><strong data-conta="72">72</strong><h3>cardápios completos</h3><p>Prato, acompanhamento, salada, porção, substituição, montagem e campo de custo.</p></li>
+      <li class="bandeja__grande" data-surge><strong data-conta="72">72</strong><h3>cardápios completos</h3><p>Prato, acompanhamento, salada, porção-alvo, variação, dica de montagem e campo de custo.</p></li>
       <li data-surge><h3>Separados por proteína</h3><p>Você parte do que tem na geladeira ou do que está com bom preço.</p></li>
-      <li data-surge><h3>Fichas visuais</h3><p>Para abrir no celular ou imprimir e deixar na cozinha.</p></li>
+      <li data-surge><h3>Fichas padronizadas</h3><p>Para abrir no celular ou imprimir e deixar na cozinha.</p></li>
       <li data-surge><h3>Semana modelo</h3><p>Um exemplo de como distribuir os cardápios nos dias.</p></li>
       <li class="bandeja__bonus" data-surge><h3>9 bônus</h3><p>Custos, caixa, temperos, vendas, etiquetas, molhos e saladas.</p></li>
     </ul>
@@ -170,7 +170,7 @@ export function home({ site, material, bonus }) {
       <h3>${esc(site.produto)}</h3>
       <p class="comanda__sub">${esc(site.subtitulo)}</p>
       <ul class="comanda__itens">
-        <li>72 cardápios completos em fichas visuais</li>
+        <li>72 cardápios completos em fichas padronizadas</li>
         <li>Semana modelo</li>
         ${bonus.map(([t, , tag]) => `<li>Bônus: ${t.charAt(0).toLowerCase() + t.slice(1)}${tag ? ' + planilha' : ''}</li>`).join('\n        ')}
       </ul>
