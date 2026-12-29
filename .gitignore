@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.previa/
+.vercel/
+.env
+.env*
+# Material pago: nunca vai para o repositório
+material/
+*.pdf
+*.xlsx

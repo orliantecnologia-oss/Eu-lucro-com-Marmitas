@@ -1,0 +1,12 @@
+{
+  "name": "marmita-lucrativa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "previa": "node scripts/build.mjs --previa && node scripts/servir.mjs .previa",
+    "servir": "node scripts/servir.mjs dist"
+  }
+}
