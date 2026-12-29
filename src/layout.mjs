@@ -58,7 +58,6 @@ export const marca = `
 <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="6" fill="#ff7d1f"/><rect x="6" y="9" width="9" height="14" rx="3" fill="#0c3526"/><rect x="17" y="9" width="9" height="6" rx="2.5" fill="#fbf3e2"/><rect x="17" y="17" width="9" height="6" rx="2.5" fill="#0c3526"/></svg>`;
 
 export function rodape(site) {
-  const v = site.vendedor;
   return `
 <footer class="rodape" id="rodape">
   <div class="miolo rodape__grade">
@@ -67,8 +66,8 @@ export function rodape(site) {
       <p><a href="https://www.instagram.com/${site.instagram}/" rel="noopener">@${site.instagram}</a></p>
     </div>
     <div>
-      <h2>Vendido por</h2>
-      <p>${esc(v.nome)}${v.documento ? `<br>${esc(v.documento)}` : ''}${v.endereco ? `<br>${esc(v.endereco)}` : ''}</p>
+      <h2>${esc(site.produto)}</h2>
+      <p>${esc(site.subtitulo)}. E-book digital com entrega pela Cakto.</p>
       <p>Suporte: <a href="mailto:${site.suporte}">${site.suporte}</a></p>
     </div>
     <nav aria-label="Páginas legais">
@@ -80,6 +79,7 @@ export function rodape(site) {
       </ul>
     </nav>
   </div>
+  <p class="miolo rodape__nota">© ${new Date().getFullYear()} ${esc(site.produto)} · ${esc(site.marca)}. Todos os direitos reservados. Proibida a reprodução ou revenda do material.</p>
   <p class="miolo rodape__nota">Este material é educativo e não garante faturamento ou resultado de vendas. Pagamento e entrega processados pela Cakto. Esta página não é do Instagram, do Facebook nem da Meta, e não tem vínculo com essas empresas.</p>
 </footer>`;
 }

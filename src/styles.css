@@ -99,6 +99,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pag--dir::after{background:linear-gradient(90deg,rgba(20,30,20,.34),rgba(20,30,20,.08) 5%,transparent 13%)}
 .pag--esq::after{background:linear-gradient(270deg,rgba(20,30,20,.34),rgba(20,30,20,.08) 5%,transparent 13%)}
 .pag__sombra{position:absolute;inset:0;background:#06140d;opacity:0;border-radius:inherit}
+/* Volume do livro: bloco de folhas que muda conforme se folheia */
+.pag::before{content:"";position:absolute;top:1.2%;bottom:1.2%;width:var(--maco,0px);background:repeating-linear-gradient(90deg,#fffaf0 0 1px,#d6c8a8 1px 2px);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.pag--dir::before{left:100%;border-radius:0 3px 3px 0;--maco:var(--maco-dir)}
+.pag--esq::before{right:100%;border-radius:3px 0 0 3px;--maco:var(--maco-esq)}
+/* Capa fechada: cantos de capa dura e lombada */
+.palco[data-capa] .pag--dir{border-radius:3px 8px 8px 3px}
+.palco[data-capa] .pag--dir::after{background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.2) 2.6%,rgba(0,0,0,.08) 4.5%,transparent 9%)}
 .folha{position:absolute;top:0;right:0;width:var(--pw);height:100%;transform-style:preserve-3d;pointer-events:none}
 .tira{position:absolute;top:0;left:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
 .tira .tira{left:100%}
@@ -206,6 +213,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rodape a,.link{overflow-wrap:anywhere}
 .rodape li a,.rodape li button{display:inline-block;padding:8px 0}
 .rodape__nota{margin-top:28px;font-size:.92rem;color:#b9c9bc}
+.rodape__nota+.rodape__nota{margin-top:10px}
 .link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em}
 
 /* barra fixa e cookies */

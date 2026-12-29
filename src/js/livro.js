@@ -81,6 +81,13 @@ export function montar(raiz, abrirZoom) {
     const nums = vistas.map((p) => paginas.indexOf(p) + 1);
     const html = `<strong>${vistas.map((p) => p.titulo).join(' e ')}</strong>${nums.length > 1 ? `Páginas ${nums.join(' e ')}` : `Página ${nums[0]}`} de ${paginas.length}`;
     if (pos.innerHTML !== html) pos.innerHTML = html;
+    // Espessura das folhas de cada lado, como num livro de verdade
+    const maco = (n) => (n > 0 ? `${Math.min(12, 3 + n * 1.1).toFixed(1)}px` : '0px');
+    const iDir = d ? paginas.indexOf(d) : paginas.length;
+    const iEsq = e ? paginas.indexOf(e) : -1;
+    palco.style.setProperty('--maco-dir', maco(paginas.length - 1 - iDir));
+    palco.style.setProperty('--maco-esq', maco(iEsq));
+    palco.toggleAttribute('data-capa', iDir === 0);
     bAnt.disabled = atual === 0;
     bProx.disabled = atual === ultimo();
     centralizar(atual);
@@ -152,6 +159,23 @@ export function montar(raiz, abrirZoom) {
 
   const virar = (s) => { if (comecar(s)) concluir(true); };
 
+  /** Na primeira vez que o livro aparece, a capa levanta um pouco e volta: mostra que abre. */
+  function espiar() {
+    if (atual !== 0 || virada || gesto || !comecar(1)) return;
+    const v = virada;
+    let t0;
+    const passo = (t) => {
+      if (virada !== v) return; // o leitor assumiu no meio
+      t0 ??= t;
+      const x = Math.min(1, (t - t0) / 650);
+      v.p = 0.24 * Math.sin((Math.PI / 2) * x);
+      desenhar(v.p);
+      if (x < 1) quadro = requestAnimationFrame(passo);
+      else concluir(false);
+    };
+    quadro = requestAnimationFrame(passo);
+  }
+
   function ampliar(x) {
     const [e, d] = par(atual);
     const r = palco.getBoundingClientRect();
@@ -218,7 +242,8 @@ export function montar(raiz, abrirZoom) {
     const larguraUtil = raiz.clientWidth;
     const nova = larguraUtil >= 700;
     const altMax = Math.max(320, Math.min(innerHeight * 0.72, 680));
-    const pw = Math.floor(Math.min(nova ? larguraUtil / 2 : Math.min(larguraUtil, 420), altMax / proporcao));
+    // Reserva 14px de cada lado para o bloco de folhas
+    const pw = Math.floor(Math.min(nova ? (larguraUtil - 28) / 2 : Math.min(larguraUtil - 14, 420), altMax / proporcao));
     if (nova !== dupla) {
       // mantém o leitor na mesma página ao girar a tela
       if (virada) { cancelAnimationFrame(quadro); virada = null; gesto = null; }
@@ -242,6 +267,14 @@ export function montar(raiz, abrirZoom) {
     throw erro;
   }
   galeria.hidden = true;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setTimeout(espiar, 450);
+    }, { threshold: 0.6 });
+    io.observe(palco);
+  }
   let larguraAnterior = raiz.clientWidth;
   new ResizeObserver(() => {
     if (raiz.clientWidth === larguraAnterior) return;

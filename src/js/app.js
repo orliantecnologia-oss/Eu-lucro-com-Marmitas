@@ -112,16 +112,15 @@ function iniciarLanding() {
 
   carrossel();
 
-  /* Livro: só carrega perto da seção; se falhar, a galeria continua no lugar */
+  /* Livro: só carrega perto da seção; se falhar, a galeria continua no lugar.
+     Aparece também com "reduzir movimento": a virada só acontece quando a pessoa pede. */
   const livro = $('#livro');
-  if (!menosMovimento.matches) {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      import('./livro.js').then((m) => m.montar(livro, abrirZoom)).catch((erro) => console.warn('Livro 3D indisponível, usando galeria.', erro));
-    }, { rootMargin: '700px 0px' });
-    io.observe(livro);
-  }
+  const ioLivro = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    ioLivro.disconnect();
+    import('./livro.js').then((m) => m.montar(livro, abrirZoom)).catch((erro) => console.warn('Livro 3D indisponível, usando galeria.', erro));
+  }, { rootMargin: '700px 0px' });
+  ioLivro.observe(livro);
   $('#galeria').addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (!a) return;
