@@ -9,11 +9,13 @@ export const site = {
   // Na Vercel o endereço vem da própria plataforma (VERCEL_PROJECT_PRODUCTION_URL).
   urlPadrao: 'http://localhost:4173',
 
-  marca: 'Eu Lucro com Marmita',
+  marca: 'Eu Lucro com Marmitas',
   instagram: 'eulucrocommarmitas',
   suporte: 'rodrigotechpro@gmail.com',
 
-  produto: 'Marmita Lucrativa',
+  produto: 'Eu Lucro com Marmitas',
+  // Nome enviado ao Pixel (content_name). Mantido para não quebrar conversões e públicos já criados.
+  pixelProduto: 'Marmita Lucrativa',
   subtitulo: '72 Cardápios Prontos para Vender',
 
   checkout: 'https://pay.cakto.com.br/q9wd4kn_1574918',
@@ -41,7 +43,7 @@ export const site = {
  * largura/altura em pixels do arquivo. "grande" é a versão do zoom.
  */
 export const material = {
-  capa: { arquivo: 'capa.webp', largura: 800, altura: 1130, alt: 'Capa do e-book Marmita Lucrativa: 72 Cardápios Prontos para Vender' },
+  capa: { arquivo: 'capa.webp', largura: 800, altura: 1130, alt: 'Capa do e-book Eu Lucro com Marmitas: 72 Cardápios Prontos para Vender' },
 
   // Fotos de marmitas. A primeira aparece na página.
   // ilustrativa: true mostra a legenda "Imagem ilustrativa" (obrigatório para foto gerada por IA).

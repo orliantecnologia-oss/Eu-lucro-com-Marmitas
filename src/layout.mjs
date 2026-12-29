@@ -35,7 +35,7 @@ ${preload}
 <style>${css}</style>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
-<body data-pagina="${tipo}" data-pixel="${site.pixelId}" data-valor="${site.preco.toFixed(2)}" data-produto="${esc(site.produto)}">
+<body data-pagina="${tipo}" data-pixel="${site.pixelId}" data-valor="${site.preco.toFixed(2)}" data-produto="${esc(site.pixelProduto ?? site.produto)}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 ${corpo}
 ${bannerCookies()}
@@ -79,7 +79,7 @@ export function rodape(site) {
       </ul>
     </nav>
   </div>
-  <p class="miolo rodape__nota">© ${new Date().getFullYear()} ${esc(site.produto)} · ${esc(site.marca)}. Todos os direitos reservados. Proibida a reprodução ou revenda do material.</p>
+  <p class="miolo rodape__nota">© ${new Date().getFullYear()} ${esc(site.produto)}${site.marca !== site.produto ? ` · ${esc(site.marca)}` : ''}. Todos os direitos reservados. Proibida a reprodução ou revenda do material.</p>
   <p class="miolo rodape__nota">Este material é educativo e não garante faturamento ou resultado de vendas. Pagamento e entrega processados pela Cakto. Esta página não é do Instagram, do Facebook nem da Meta, e não tem vínculo com essas empresas.</p>
 </footer>`;
 }

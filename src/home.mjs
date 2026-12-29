@@ -74,7 +74,7 @@ export function home({ site, material, bonus }) {
   <div class="miolo solucao__grade">
     <div data-surge>
       <h2>Cada ficha já traz a marmita resolvida</h2>
-      <p>O ${esc(site.produto)} reúne 72 combinações completas, organizadas por proteína. Você escolhe a ficha, separa os ingredientes e monta.</p>
+      <p>O e-book ${esc(site.produto)} reúne 72 combinações completas, organizadas por proteína. Você escolhe a ficha, separa os ingredientes e monta.</p>
       ${foto ? `<figure class="foto">${img(foto)}${foto.ilustrativa ? '<figcaption>Imagem ilustrativa</figcaption>' : ''}</figure>` : ''}
     </div>
     <dl class="ficha" data-surge>
